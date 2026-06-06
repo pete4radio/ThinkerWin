@@ -1,0 +1,39 @@
+<Window x:Class="ThinkerExam.Views.ExamWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None" WindowState="Maximized" Topmost="True"
+        ResizeMode="NoResize" Background="Black"
+        Title="ThinkerExam" Closing="Window_Closing">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Background="#1A1A1A" Orientation="Horizontal" Margin="0,0,0,0">
+            <TextBlock x:Name="ExamNameLabel" Foreground="White" FontSize="18" FontWeight="Bold"
+                       VerticalAlignment="Center" Margin="20,12"/>
+            <TextBlock Text="— EXAM IN PROGRESS" Foreground="#CC4444" FontSize="16"
+                       FontWeight="Bold" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- Activity log -->
+        <Border Grid.Row="1" Margin="20">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="Activity Log" Foreground="#888888"
+                           FontSize="12" Margin="0,0,0,6"/>
+                <ListBox x:Name="ActivityList" Background="#0D0D0D" Foreground="#00FF41"
+                         FontFamily="Consolas" FontSize="12" BorderThickness="1"
+                         BorderBrush="#333333" ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+            </DockPanel>
+        </Border>
+
+        <!-- Footer -->
+        <StackPanel Grid.Row="2" HorizontalAlignment="Center" Margin="0,0,0,16">
+            <Button Content="End Exam (requires password)" Click="EndExam_Click"
+                    Background="#333333" Foreground="White" Padding="16,8" FontSize="13"/>
+        </StackPanel>
+    </Grid>
+</Window>
